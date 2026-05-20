@@ -1,0 +1,1165 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>足球规则 100 问 · Football Quiz 100 · IFAB 25/26</title>
+<link href="https://fonts.loli.net/css2?family=Noto+Serif+SC:wght@400;500;700;900&family=JetBrains+Mono:wght@400;700&family=Bebas+Neue&family=Crimson+Pro:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --pitch-dark: #0d2818;
+    --pitch: #1a4a2e;
+    --pitch-light: #2a6e44;
+    --chalk: #f4f1e8;
+    --chalk-dim: #e8e2d0;
+    --paper: #faf6e8;
+    --yellow-card: #fcc419;
+    --red-card: #e03131;
+    --ink: #1a1a1a;
+    --ink-soft: #3a3a3a;
+    --rule: #c9a86a;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    font-family: 'Noto Serif SC', 'Songti SC', serif;
+    color: var(--ink);
+    background: var(--pitch-dark);
+    min-height: 100vh;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+  body.lang-en {
+    font-family: 'Crimson Pro', 'Georgia', serif;
+  }
+  body {
+    background:
+      repeating-linear-gradient(
+        0deg,
+        var(--pitch-dark) 0px,
+        var(--pitch-dark) 60px,
+        rgba(255,255,255,0.015) 60px,
+        rgba(255,255,255,0.015) 120px
+      ),
+      linear-gradient(135deg, var(--pitch-dark) 0%, #0a1f12 50%, var(--pitch-dark) 100%);
+    background-attachment: fixed;
+  }
+  .container {
+    max-width: 880px;
+    margin: 0 auto;
+    padding: 32px 24px 80px;
+    position: relative;
+  }
+
+  .lang-toggle {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 100;
+    background: var(--paper);
+    border: 1.5px solid var(--rule);
+    border-radius: 24px;
+    padding: 4px;
+    display: flex;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+  }
+  .lang-opt {
+    padding: 6px 14px;
+    border-radius: 18px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    color: var(--ink-soft);
+    user-select: none;
+  }
+  .lang-opt.active {
+    background: var(--pitch);
+    color: var(--chalk);
+  }
+  .lang-opt:not(.active):hover {
+    background: rgba(0,0,0,0.06);
+  }
+
+  .cover {
+    background: var(--paper);
+    border-radius: 4px;
+    padding: 56px 40px 48px;
+    box-shadow:
+      0 20px 60px rgba(0,0,0,0.5),
+      inset 0 0 0 1px rgba(0,0,0,0.05);
+    position: relative;
+    overflow: hidden;
+  }
+  .cover::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; height: 6px;
+    background: linear-gradient(90deg,
+      var(--yellow-card) 0%, var(--yellow-card) 50%,
+      var(--red-card) 50%, var(--red-card) 100%);
+  }
+  .cover-header {
+    text-align: center;
+    margin-bottom: 32px;
+    padding-bottom: 32px;
+    border-bottom: 2px solid var(--rule);
+    position: relative;
+  }
+  .cover-header::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 50%; transform: translateX(-50%);
+    width: 80px;
+    height: 8px;
+    background: var(--paper);
+    border-bottom: 1px solid var(--rule);
+  }
+  .cover-eyebrow {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    margin-bottom: 16px;
+  }
+  .cover-title {
+    font-family: 'Bebas Neue', 'Noto Serif SC', sans-serif;
+    font-size: 64px;
+    line-height: 1;
+    letter-spacing: 0.02em;
+    color: var(--ink);
+    margin-bottom: 8px;
+  }
+  .cover-title .cn {
+    display: block;
+    font-family: 'Noto Serif SC', serif;
+    font-weight: 900;
+    font-size: 38px;
+    letter-spacing: 0.08em;
+    margin-top: 12px;
+  }
+  .lang-en .cover-title .cn { display: none; }
+  .cover-sub {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.15em;
+    color: var(--ink-soft);
+    margin-top: 8px;
+  }
+  .cover-meta {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+    margin: 32px 0;
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+  }
+  .meta-cell {
+    text-align: center;
+    padding: 16px 8px;
+    border-right: 1px solid var(--rule);
+  }
+  .meta-cell:last-child { border-right: none; }
+  .meta-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 36px;
+    color: var(--pitch);
+    line-height: 1;
+  }
+  .meta-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    color: var(--ink-soft);
+    margin-top: 6px;
+    text-transform: uppercase;
+  }
+  .cover-rules {
+    background: rgba(0,0,0,0.04);
+    padding: 20px 24px;
+    margin: 24px 0;
+    border-left: 3px solid var(--pitch);
+    font-size: 14px;
+    line-height: 1.8;
+  }
+  .cover-rules h4 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 16px;
+    letter-spacing: 0.1em;
+    margin-bottom: 8px;
+    color: var(--pitch);
+  }
+  .cover-rules ul { list-style: none; padding: 0; }
+  .cover-rules li {
+    padding-left: 16px;
+    position: relative;
+  }
+  .cover-rules li::before {
+    content: '·';
+    position: absolute;
+    left: 4px;
+    color: var(--rule);
+    font-weight: bold;
+  }
+  .btn {
+    display: block;
+    width: 100%;
+    padding: 18px 24px;
+    background: var(--pitch);
+    color: var(--chalk);
+    border: none;
+    font-family: 'Bebas Neue', 'Noto Serif SC', sans-serif;
+    font-size: 22px;
+    letter-spacing: 0.15em;
+    cursor: pointer;
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    border-radius: 2px;
+    text-transform: uppercase;
+    margin-top: 24px;
+  }
+  .btn:hover {
+    background: var(--pitch-light);
+    transform: translateY(-1px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+  }
+  .btn:active { transform: translateY(0); }
+  .btn-red {
+    background: var(--red-card);
+    color: var(--chalk);
+  }
+  .btn-red:hover { background: #fa5252; }
+  .btn-ghost {
+    background: transparent;
+    color: var(--pitch);
+    border: 1.5px solid var(--pitch);
+  }
+  .btn-ghost:hover {
+    background: var(--pitch);
+    color: var(--chalk);
+  }
+
+  .quiz-screen {
+    background: var(--paper);
+    border-radius: 4px;
+    padding: 40px 36px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+    position: relative;
+    overflow: hidden;
+  }
+  .quiz-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 18px;
+    border-bottom: 2px solid var(--rule);
+    margin-bottom: 28px;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .quiz-progress-info {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--ink-soft);
+    letter-spacing: 0.1em;
+  }
+  .quiz-progress-info .current {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px;
+    color: var(--pitch);
+    line-height: 1;
+  }
+  .quiz-progress-bar {
+    flex: 1;
+    height: 4px;
+    background: rgba(0,0,0,0.08);
+    border-radius: 2px;
+    margin: 0 16px;
+    overflow: hidden;
+    min-width: 100px;
+  }
+  .quiz-progress-fill {
+    height: 100%;
+    background: var(--pitch);
+    transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .question-tag-row {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+  }
+  .q-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    padding: 4px 10px;
+    border-radius: 2px;
+    background: var(--pitch);
+    color: var(--chalk);
+    text-transform: uppercase;
+  }
+  .q-tag.law { background: var(--pitch); }
+  .q-tag.type-single { background: var(--ink); }
+  .q-tag.type-multi { background: var(--yellow-card); color: var(--ink); }
+  .q-tag.difficulty {
+    background: transparent;
+    border: 1px solid var(--rule);
+    color: var(--ink-soft);
+  }
+  .question-text {
+    font-size: 19px;
+    line-height: 1.75;
+    color: var(--ink);
+    margin-bottom: 24px;
+    font-weight: 500;
+  }
+  .lang-en .question-text { font-size: 18px; }
+  .option {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    background: rgba(0,0,0,0.025);
+    border: 1.5px solid transparent;
+    border-radius: 3px;
+    padding: 14px 18px;
+    margin-bottom: 10px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-size: 15.5px;
+    line-height: 1.65;
+    position: relative;
+    user-select: none;
+  }
+  .option:hover {
+    background: rgba(26, 74, 46, 0.06);
+    border-color: rgba(26, 74, 46, 0.25);
+  }
+  .option.selected {
+    background: rgba(26, 74, 46, 0.12);
+    border-color: var(--pitch);
+  }
+  .option input {
+    accent-color: var(--pitch);
+    margin-top: 4px;
+    flex-shrink: 0;
+    cursor: pointer;
+  }
+  .option-content {
+    flex: 1;
+  }
+  .nav-row {
+    display: flex;
+    gap: 12px;
+    margin-top: 28px;
+    padding-top: 24px;
+    border-top: 1px solid rgba(0,0,0,0.1);
+  }
+  .nav-row .btn {
+    margin-top: 0;
+    padding: 14px 24px;
+    font-size: 16px;
+  }
+  .nav-row .btn-prev { flex: 1; }
+  .nav-row .btn-next { flex: 2; }
+
+  .question-grid {
+    display: grid;
+    grid-template-columns: repeat(10, 1fr);
+    gap: 4px;
+    margin-top: 20px;
+    padding: 16px;
+    background: rgba(0,0,0,0.04);
+    border-radius: 3px;
+  }
+  .grid-cell {
+    aspect-ratio: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    background: var(--chalk-dim);
+    color: var(--ink-soft);
+    border-radius: 2px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .grid-cell:hover { transform: scale(1.08); }
+  .grid-cell.answered { background: var(--pitch); color: var(--chalk); }
+  .grid-cell.current { background: var(--yellow-card); color: var(--ink); font-weight: bold; }
+
+  .result-screen {
+    background: var(--paper);
+    border-radius: 4px;
+    padding: 0;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+    overflow: hidden;
+  }
+  .result-header {
+    background: var(--pitch);
+    color: var(--chalk);
+    padding: 48px 40px 56px;
+    text-align: center;
+    position: relative;
+  }
+  .result-header::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; height: 6px;
+    background: linear-gradient(90deg,
+      var(--yellow-card) 0%, var(--yellow-card) 50%,
+      var(--red-card) 50%, var(--red-card) 100%);
+  }
+  .result-eyebrow {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    opacity: 0.7;
+    margin-bottom: 12px;
+  }
+  .result-score {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 144px;
+    line-height: 1;
+    letter-spacing: -0.02em;
+  }
+  .result-score-total {
+    font-size: 32px;
+    opacity: 0.5;
+  }
+  .result-grade {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 32px;
+    letter-spacing: 0.15em;
+    margin-top: 8px;
+  }
+  .result-comment {
+    font-size: 14px;
+    opacity: 0.85;
+    margin-top: 12px;
+    max-width: 480px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .result-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    padding: 32px 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  .stat-cell {
+    text-align: center;
+    padding: 16px;
+    border-right: 1px solid var(--rule);
+  }
+  .stat-cell:last-child { border-right: none; }
+  .stat-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 42px;
+    line-height: 1;
+  }
+  .stat-num.correct { color: var(--pitch); }
+  .stat-num.wrong { color: var(--red-card); }
+  .stat-num.skip { color: var(--ink-soft); }
+  .stat-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    margin-top: 6px;
+  }
+  .law-breakdown {
+    padding: 32px 40px;
+    border-bottom: 1px solid var(--rule);
+  }
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 20px;
+    letter-spacing: 0.15em;
+    color: var(--pitch);
+    margin-bottom: 16px;
+  }
+  .law-row {
+    display: flex;
+    align-items: center;
+    padding: 6px 0;
+    border-bottom: 1px dotted rgba(0,0,0,0.08);
+    font-size: 14px;
+  }
+  .law-row:last-child { border-bottom: none; }
+  .law-row .law-name {
+    width: 60px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--ink-soft);
+  }
+  .law-row .law-bar-wrap {
+    flex: 1;
+    height: 6px;
+    background: rgba(0,0,0,0.08);
+    border-radius: 3px;
+    margin: 0 12px;
+    overflow: hidden;
+  }
+  .law-row .law-bar {
+    height: 100%;
+    background: var(--pitch);
+    transition: width 0.5s ease;
+  }
+  .law-row .law-bar.low { background: var(--red-card); }
+  .law-row .law-bar.mid { background: var(--yellow-card); }
+  .law-row .law-score {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    width: 56px;
+    text-align: right;
+    color: var(--ink-soft);
+  }
+  .review-section {
+    padding: 32px 40px 40px;
+  }
+  .review-item {
+    margin-bottom: 28px;
+    padding: 20px 22px;
+    background: rgba(0,0,0,0.025);
+    border-left: 4px solid var(--red-card);
+    border-radius: 2px;
+  }
+  .review-item.correct { border-left-color: var(--pitch); }
+  .review-item-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+    flex-wrap: wrap;
+  }
+  .review-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 24px;
+    color: var(--pitch);
+    line-height: 1;
+  }
+  .review-num.wrong { color: var(--red-card); }
+  .review-q {
+    font-size: 15px;
+    font-weight: 500;
+    margin-bottom: 12px;
+    line-height: 1.65;
+  }
+  .review-opts { margin-bottom: 12px; }
+  .review-opt {
+    font-size: 13.5px;
+    padding: 4px 0 4px 24px;
+    position: relative;
+    color: var(--ink-soft);
+    line-height: 1.6;
+  }
+  .review-opt.user-correct {
+    color: var(--pitch);
+    font-weight: 500;
+  }
+  .review-opt.user-wrong {
+    color: var(--red-card);
+    text-decoration: line-through;
+    text-decoration-color: rgba(224, 49, 49, 0.5);
+  }
+  .review-opt.right-answer {
+    color: var(--pitch);
+    font-weight: 600;
+  }
+  .review-opt::before {
+    position: absolute;
+    left: 0;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    top: 6px;
+  }
+  .review-opt.user-correct::before { content: '✓'; color: var(--pitch); }
+  .review-opt.user-wrong::before { content: '✗'; color: var(--red-card); }
+  .review-opt.right-answer::before { content: '✓'; color: var(--pitch); }
+  .review-explain {
+    background: rgba(252, 196, 25, 0.12);
+    border-left: 3px solid var(--yellow-card);
+    padding: 12px 16px;
+    font-size: 13.5px;
+    line-height: 1.7;
+    color: var(--ink-soft);
+    margin-top: 8px;
+    border-radius: 2px;
+  }
+  .review-explain strong { color: var(--ink); font-weight: 600; }
+  .review-explain::before {
+    content: '规则依据 — ';
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    color: var(--ink);
+    font-weight: bold;
+  }
+  .lang-en .review-explain::before { content: 'LAW REFERENCE — '; }
+  .review-filter {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+  }
+  .filter-chip {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    padding: 6px 12px;
+    background: var(--chalk-dim);
+    border: 1px solid transparent;
+    border-radius: 14px;
+    cursor: pointer;
+    color: var(--ink-soft);
+    transition: all 0.15s ease;
+  }
+  .filter-chip:hover { border-color: var(--rule); }
+  .filter-chip.active {
+    background: var(--pitch);
+    color: var(--chalk);
+  }
+  .footer-tip {
+    text-align: center;
+    color: rgba(255,255,255,0.4);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    margin-top: 32px;
+    padding-bottom: 16px;
+  }
+  @media (max-width: 640px) {
+    .container { padding: 16px 12px 48px; }
+    .cover, .quiz-screen { padding: 32px 22px; }
+    .result-header { padding: 36px 24px 40px; }
+    .result-score { font-size: 96px; }
+    .law-breakdown, .review-section { padding: 28px 24px; }
+    .cover-title { font-size: 44px; }
+    .cover-title .cn { font-size: 28px; }
+    .meta-num { font-size: 26px; }
+    .question-text { font-size: 16.5px; }
+    .quiz-progress-bar { display: none; }
+    .question-grid { grid-template-columns: repeat(8, 1fr); }
+    .lang-toggle { top: 10px; right: 10px; font-size: 10px; }
+  }
+  .hidden { display: none !important; }
+</style>
+</head>
+<body>
+
+<div class="lang-toggle">
+  <div class="lang-opt active" data-lang="zh" onclick="switchLang('zh')">中文</div>
+  <div class="lang-opt" data-lang="en" onclick="switchLang('en')">EN</div>
+</div>
+
+<div class="container" id="app">
+
+  <section class="cover" id="cover">
+    <div class="cover-header">
+      <div class="cover-eyebrow">IFAB Laws of the Game</div>
+      <div class="cover-title">
+        <span data-i18n="title">100 QUIZ</span>
+        <span class="cn">足球规则一百问</span>
+      </div>
+      <div class="cover-sub">2025 / 26 SEASON</div>
+    </div>
+
+    <div class="cover-meta">
+      <div class="meta-cell">
+        <div class="meta-num">100</div>
+        <div class="meta-label" data-i18n="meta-questions">题</div>
+      </div>
+      <div class="meta-cell">
+        <div class="meta-num">75 / 25</div>
+        <div class="meta-label" data-i18n="meta-types">单选 / 多选</div>
+      </div>
+      <div class="meta-cell">
+        <div class="meta-num">17</div>
+        <div class="meta-label" data-i18n="meta-laws">章覆盖</div>
+      </div>
+    </div>
+
+    <div class="cover-rules">
+      <h4 data-i18n="intro-heading">说明</h4>
+      <ul id="introList"></ul>
+    </div>
+
+    <button class="btn" onclick="startQuiz()" data-i18n="btn-start">开始答题</button>
+  </section>
+
+  <section class="quiz-screen hidden" id="quiz">
+    <div class="quiz-header">
+      <div class="quiz-progress-info">
+        <span class="current" id="qCurrent">1</span>
+        <span> / 100</span>
+      </div>
+      <div class="quiz-progress-bar">
+        <div class="quiz-progress-fill" id="qProgress" style="width: 1%"></div>
+      </div>
+      <div class="quiz-progress-info">
+        <span id="qAnswered"></span>
+      </div>
+    </div>
+
+    <div class="question-tag-row" id="qTags"></div>
+    <div class="question-text" id="qText"></div>
+    <div id="qOptions"></div>
+
+    <div class="nav-row">
+      <button class="btn btn-ghost btn-prev" onclick="goPrev()" id="prevBtn">← <span data-i18n="btn-prev">上一题</span></button>
+      <button class="btn btn-next" onclick="goNext()" id="nextBtn"></button>
+    </div>
+
+    <div class="question-grid" id="qGrid"></div>
+
+    <div style="text-align: center; margin-top: 20px;">
+      <button class="btn btn-red" style="display:inline-block; width:auto; padding:10px 28px; font-size:14px;" onclick="confirmSubmit()" data-i18n="btn-submit">提前交卷</button>
+    </div>
+  </section>
+
+  <section class="result-screen hidden" id="result"></section>
+
+  <div class="footer-tip">
+    Based on IFAB Laws of the Game 2025/26
+  </div>
+</div>
+
+<script src="questions.js"></script>
+<script>
+const I18N = {
+  zh: {
+    'title': '100 QUIZ',
+    'meta-questions': '题',
+    'meta-types': '单选 / 多选',
+    'meta-laws': '章覆盖',
+    'intro-heading': '说明',
+    'intro-items': [
+      '共 100 题；单选 75 题，多选 25 题（每题不少于 4 个选项）。',
+      '重点章节：第 5、6、11、12、13 章合计占 65%。',
+      '所有题目以 IFAB Laws of the Game 2025/26 为判分依据，包含 25/26 新规（守门员 8 秒、Only the captain 等）。',
+      '错题在结果页可查看规则原文依据；可按题号自由跳题。'
+    ],
+    'btn-start': '开始答题',
+    'btn-prev': '上一题',
+    'btn-next': '下一题',
+    'btn-finish': '完成并交卷 ✓',
+    'btn-submit': '提前交卷',
+    'btn-restart': '再来一次',
+    'progress-answered': '已答',
+    'tag-single': '单选',
+    'tag-multi': '多选',
+    'tag-diff': '难度',
+    'result-eyebrow': 'FINAL SCORE',
+    'result-correct': '答对',
+    'result-wrong': '答错',
+    'result-skip': '未答',
+    'section-laws': '分章得分',
+    'section-review': '答题复盘',
+    'filter-all': '全部',
+    'filter-wrong': '仅错题',
+    'filter-skip': '未答',
+    'filter-correct': '答对',
+    'review-q-prefix': '第',
+    'review-q-suffix': '题',
+    'review-correct': '✓ 正确',
+    'review-wrong': '✗ 错误',
+    'review-skip': '— 未答',
+    'confirm-submit': '确定要交卷吗？',
+    'confirm-submit-unanswered': function(n) { return '还有 ' + n + ' 题未作答，确定要交卷吗？'; },
+    'confirm-restart': '确定要重新开始？所有答题记录将清除。',
+    'switch-lang-warn': '切换语言会重置答题进度（题目内容会用另一语言显示）。确定切换吗？',
+    'grades': {
+      'elite': { name: 'FIFA ELITE', emoji: '🏆', comment: '规则掌握极佳，达到 FIFA 国际级裁判员考核水平。' },
+      'excellent': { name: 'EXCELLENT', emoji: '🥇', comment: '功底扎实，规则细节熟稔——适合执裁正式比赛。' },
+      'pass': { name: 'PASS', emoji: '🥈', comment: '基础合格，重点章节仍有提升空间。' },
+      'practice': { name: 'PRACTICE', emoji: '📘', comment: '基本掌握，但仍需要系统复习——重点关注 Law 11/12/13。' },
+      'review': { name: 'NEED REVIEW', emoji: '⚠️', comment: '建议从头精读 IFAB Laws of the Game 2025/26 全文后重做。' }
+    }
+  },
+  en: {
+    'title': '100 QUIZ',
+    'meta-questions': 'QUESTIONS',
+    'meta-types': 'SINGLE / MULTI',
+    'meta-laws': 'LAWS COVERED',
+    'intro-heading': 'INTRODUCTION',
+    'intro-items': [
+      'Total 100 questions: 75 single-choice + 25 multiple-choice (4+ options each).',
+      'Emphasised Laws: Law 5, 6, 11, 12, 13 — together 65% of the questions.',
+      'All questions are graded against IFAB Laws of the Game 2025/26, including new provisions (goalkeeper 8-second rule, Only the captain, etc.).',
+      'Incorrect answers show the IFAB Law reference in the result page. Jump between questions freely via the grid.'
+    ],
+    'btn-start': 'BEGIN',
+    'btn-prev': 'Previous',
+    'btn-next': 'Next',
+    'btn-finish': 'Finish & Submit ✓',
+    'btn-submit': 'Submit Early',
+    'btn-restart': 'Try Again',
+    'progress-answered': 'Answered',
+    'tag-single': 'Single',
+    'tag-multi': 'Multi',
+    'tag-diff': 'Difficulty',
+    'result-eyebrow': 'FINAL SCORE',
+    'result-correct': 'Correct',
+    'result-wrong': 'Wrong',
+    'result-skip': 'Skipped',
+    'section-laws': 'Performance by Law',
+    'section-review': 'Review',
+    'filter-all': 'All',
+    'filter-wrong': 'Wrong only',
+    'filter-skip': 'Skipped',
+    'filter-correct': 'Correct',
+    'review-q-prefix': 'Q',
+    'review-q-suffix': '',
+    'review-correct': '✓ Correct',
+    'review-wrong': '✗ Wrong',
+    'review-skip': '— Skipped',
+    'confirm-submit': 'Submit your answers?',
+    'confirm-submit-unanswered': function(n) { return n + ' question(s) still unanswered. Submit anyway?'; },
+    'confirm-restart': 'Restart? All your answers will be cleared.',
+    'switch-lang-warn': 'Switching language resets your progress (questions will be shown in the other language). Continue?',
+    'grades': {
+      'elite': { name: 'FIFA ELITE', emoji: '🏆', comment: 'Outstanding command of the Laws — at the level of FIFA international refereeing standards.' },
+      'excellent': { name: 'EXCELLENT', emoji: '🥇', comment: 'Solid foundation with detailed knowledge — ready for officiating competitive matches.' },
+      'pass': { name: 'PASS', emoji: '🥈', comment: 'Basics passed; room for improvement in the emphasised Laws.' },
+      'practice': { name: 'PRACTICE', emoji: '📘', comment: 'Working knowledge present — focused review of Law 11/12/13 recommended.' },
+      'review': { name: 'NEED REVIEW', emoji: '⚠️', comment: 'A full read-through of IFAB Laws of the Game 2025/26 is recommended before retrying.' }
+    }
+  }
+};
+
+const state = {
+  current: 0,
+  answers: new Array(100).fill(null),
+  finished: false,
+  lang: 'zh'
+};
+
+function $(id) { return document.getElementById(id); }
+function t(key) { return I18N[state.lang][key]; }
+
+function switchLang(lang) {
+  if (lang === state.lang) return;
+  if (!$('cover').classList.contains('hidden')) {
+    doSwitchLang(lang);
+  } else {
+    if (!confirm(t('switch-lang-warn'))) return;
+    doSwitchLang(lang);
+    state.current = 0;
+    state.answers = new Array(100).fill(null);
+    state.finished = false;
+    $('result').classList.add('hidden');
+    $('quiz').classList.add('hidden');
+    $('cover').classList.remove('hidden');
+  }
+}
+
+function doSwitchLang(lang) {
+  state.lang = lang;
+  document.body.classList.toggle('lang-en', lang === 'en');
+  document.documentElement.lang = (lang === 'en') ? 'en' : 'zh-CN';
+  document.querySelectorAll('.lang-opt').forEach(function(el) {
+    el.classList.toggle('active', el.dataset.lang === lang);
+  });
+  applyI18N();
+}
+
+function applyI18N() {
+  document.querySelectorAll('[data-i18n]').forEach(function(el) {
+    var key = el.dataset.i18n;
+    var val = t(key);
+    if (typeof val === 'string') el.textContent = val;
+  });
+  var introList = $('introList');
+  if (introList) {
+    introList.innerHTML = t('intro-items').map(function(item) {
+      return '<li>' + item + '</li>';
+    }).join('');
+  }
+  if (!$('quiz').classList.contains('hidden')) {
+    $('nextBtn').textContent = (state.current === 99) ? t('btn-finish') : t('btn-next') + ' →';
+    var answeredCount = state.answers.filter(function(a) { return a !== null; }).length;
+    $('qAnswered').textContent = t('progress-answered') + ' ' + answeredCount;
+    renderQuestion();
+  }
+}
+
+function escapeHtml(s) {
+  return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+}
+function formatText(s) {
+  return escapeHtml(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+}
+
+function startQuiz() {
+  $('cover').classList.add('hidden');
+  $('quiz').classList.remove('hidden');
+  state.current = 0;
+  renderGrid();
+  renderQuestion();
+}
+
+function renderQuestion() {
+  var i = state.current;
+  var q = QUESTIONS[i];
+  var langData = q[state.lang];
+
+  $('qCurrent').textContent = i + 1;
+  var answeredCount = state.answers.filter(function(a) { return a !== null; }).length;
+  $('qAnswered').textContent = t('progress-answered') + ' ' + answeredCount;
+  $('qProgress').style.width = ((i + 1) / 100 * 100) + '%';
+
+  var diffStars = '★'.repeat(q.difficulty) + '☆'.repeat(5 - q.difficulty);
+  $('qTags').innerHTML =
+    '<span class="q-tag law">' + q.law + '</span>' +
+    '<span class="q-tag ' + (q.type === 'single' ? 'type-single' : 'type-multi') + '">' +
+    (q.type === 'single' ? t('tag-single') : t('tag-multi')) + '</span>' +
+    '<span class="q-tag difficulty">' + t('tag-diff') + ' ' + diffStars + '</span>';
+
+  $('qText').innerHTML = (i + 1) + '. ' + formatText(langData.q);
+
+  var userAns = state.answers[i];
+  var isMulti = q.type === 'multi';
+  $('qOptions').innerHTML = langData.options.map(function(opt, idx) {
+    var selected = isMulti
+      ? (Array.isArray(userAns) && userAns.indexOf(idx) !== -1)
+      : (userAns === idx);
+    var inputId = 'q' + i + '_opt' + idx;
+    return '<label class="option ' + (selected ? 'selected' : '') + '" for="' + inputId + '" data-idx="' + idx + '">' +
+      '<input id="' + inputId + '" type="' + (isMulti ? 'checkbox' : 'radio') + '" name="q' + i + '" value="' + idx + '" ' + (selected ? 'checked' : '') + '>' +
+      '<span class="option-content">' + formatText(opt) + '</span>' +
+      '</label>';
+  }).join('');
+
+  // 只监听 input 的 change 事件（避免 label 包裹 input 时双重触发）
+  $('qOptions').querySelectorAll('.option input').forEach(function(input) {
+    input.addEventListener('change', function() {
+      var idx = parseInt(input.value);
+      handleSelect(idx);
+    });
+  });
+
+  $('nextBtn').textContent = (i === 99) ? t('btn-finish') : t('btn-next') + ' →';
+  renderGrid();
+}
+
+function handleSelect(idx) {
+  var i = state.current;
+  var q = QUESTIONS[i];
+  if (q.type === 'single') {
+    state.answers[i] = idx;
+  } else {
+    var cur = Array.isArray(state.answers[i]) ? state.answers[i].slice() : [];
+    if (cur.indexOf(idx) !== -1) {
+      cur = cur.filter(function(x) { return x !== idx; });
+    } else {
+      cur.push(idx);
+    }
+    cur.sort(function(a, b) { return a - b; });
+    state.answers[i] = cur.length > 0 ? cur : null;
+  }
+  renderQuestion();
+}
+
+function renderGrid() {
+  var html = QUESTIONS.map(function(q, i) {
+    var answered = state.answers[i] !== null;
+    var isCur = i === state.current;
+    var cls = 'grid-cell';
+    if (isCur) cls += ' current';
+    else if (answered) cls += ' answered';
+    return '<div class="' + cls + '" onclick="jumpTo(' + i + ')">' + (i + 1) + '</div>';
+  }).join('');
+  $('qGrid').innerHTML = html;
+}
+
+function jumpTo(i) {
+  state.current = i;
+  renderQuestion();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function goPrev() {
+  if (state.current > 0) {
+    state.current--;
+    renderQuestion();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+}
+
+function goNext() {
+  if (state.current < 99) {
+    state.current++;
+    renderQuestion();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  } else {
+    confirmSubmit();
+  }
+}
+
+function confirmSubmit() {
+  var unanswered = state.answers.filter(function(a) { return a === null; }).length;
+  var msg = t('confirm-submit');
+  if (unanswered > 0) {
+    msg = t('confirm-submit-unanswered')(unanswered);
+  }
+  if (confirm(msg)) submitQuiz();
+}
+
+function submitQuiz() {
+  state.finished = true;
+  $('quiz').classList.add('hidden');
+  $('result').classList.remove('hidden');
+  renderResult();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function judge(q, ans) {
+  if (ans === null) return 'skip';
+  if (q.type === 'single') {
+    return (ans === q.answer[0]) ? 'correct' : 'wrong';
+  }
+  if (!Array.isArray(ans)) return 'wrong';
+  var a = ans.slice().sort(function(x, y) { return x - y; });
+  var r = q.answer.slice().sort(function(x, y) { return x - y; });
+  if (a.length !== r.length) return 'wrong';
+  for (var i = 0; i < a.length; i++) if (a[i] !== r[i]) return 'wrong';
+  return 'correct';
+}
+
+function renderResult() {
+  var results = QUESTIONS.map(function(q, i) {
+    return {
+      q: q, i: i, ans: state.answers[i],
+      result: judge(q, state.answers[i])
+    };
+  });
+  var correct = results.filter(function(r) { return r.result === 'correct'; }).length;
+  var wrong = results.filter(function(r) { return r.result === 'wrong'; }).length;
+  var skip = results.filter(function(r) { return r.result === 'skip'; }).length;
+
+  var grades = t('grades');
+  var grade = correct >= 90 ? grades.elite
+            : correct >= 80 ? grades.excellent
+            : correct >= 70 ? grades.pass
+            : correct >= 60 ? grades.practice
+            : grades.review;
+
+  var lawStats = {};
+  results.forEach(function(r) {
+    if (!lawStats[r.q.law]) lawStats[r.q.law] = { total: 0, correct: 0 };
+    lawStats[r.q.law].total++;
+    if (r.result === 'correct') lawStats[r.q.law].correct++;
+  });
+
+  var lawOrder = ['Law 1','Law 2','Law 3','Law 4','Law 5','Law 6','Law 7','Law 8','Law 9','Law 10','Law 11','Law 12','Law 13','Law 14','Law 15','Law 16','Law 17'];
+  var lawHtml = lawOrder.filter(function(l) { return lawStats[l]; }).map(function(l) {
+    var s = lawStats[l];
+    var pct = (s.correct / s.total) * 100;
+    var barClass = '';
+    if (pct < 50) barClass = 'low';
+    else if (pct < 75) barClass = 'mid';
+    return '<div class="law-row">' +
+      '<div class="law-name">' + l + '</div>' +
+      '<div class="law-bar-wrap"><div class="law-bar ' + barClass + '" style="width: ' + pct + '%"></div></div>' +
+      '<div class="law-score">' + s.correct + '/' + s.total + '</div>' +
+      '</div>';
+  }).join('');
+
+  var reviewHtml = results.map(function(r) { return renderReviewItem(r); }).join('');
+
+  $('result').innerHTML =
+    '<div class="result-header">' +
+      '<div class="result-eyebrow">' + t('result-eyebrow') + '</div>' +
+      '<div class="result-score">' + correct + '<span class="result-score-total">/100</span></div>' +
+      '<div class="result-grade">' + grade.emoji + ' ' + grade.name + '</div>' +
+      '<div class="result-comment">' + grade.comment + '</div>' +
+    '</div>' +
+    '<div class="result-stats">' +
+      '<div class="stat-cell"><div class="stat-num correct">' + correct + '</div><div class="stat-label">' + t('result-correct') + '</div></div>' +
+      '<div class="stat-cell"><div class="stat-num wrong">' + wrong + '</div><div class="stat-label">' + t('result-wrong') + '</div></div>' +
+      '<div class="stat-cell"><div class="stat-num skip">' + skip + '</div><div class="stat-label">' + t('result-skip') + '</div></div>' +
+    '</div>' +
+    '<div class="law-breakdown"><div class="section-title">' + t('section-laws') + '</div>' + lawHtml + '</div>' +
+    '<div class="review-section">' +
+      '<div class="section-title">' + t('section-review') + '</div>' +
+      '<div class="review-filter">' +
+        '<span class="filter-chip active" onclick="filterReview(\'all\', this)">' + t('filter-all') + ' (' + results.length + ')</span>' +
+        '<span class="filter-chip" onclick="filterReview(\'wrong\', this)">' + t('filter-wrong') + ' (' + wrong + ')</span>' +
+        '<span class="filter-chip" onclick="filterReview(\'skip\', this)">' + t('filter-skip') + ' (' + skip + ')</span>' +
+        '<span class="filter-chip" onclick="filterReview(\'correct\', this)">' + t('filter-correct') + ' (' + correct + ')</span>' +
+      '</div>' +
+      '<div id="reviewList">' + reviewHtml + '</div>' +
+    '</div>' +
+    '<div style="padding: 24px 40px 32px; text-align: center;">' +
+      '<button class="btn" style="display:inline-block; width:auto; padding:14px 32px;" onclick="restart()">' + t('btn-restart') + '</button>' +
+    '</div>';
+}
+
+function renderReviewItem(r) {
+  var q = r.q, i = r.i, ans = r.ans, result = r.result;
+  var langData = q[state.lang];
+  var rightAns = q.answer;
+  var userAnsArr = ans === null ? [] : (Array.isArray(ans) ? ans : [ans]);
+
+  var resultLabel = '';
+  if (result === 'correct') resultLabel = '<span class="q-tag" style="background:#2a6e44">' + t('review-correct') + '</span>';
+  else if (result === 'wrong') resultLabel = '<span class="q-tag" style="background:#e03131">' + t('review-wrong') + '</span>';
+  else resultLabel = '<span class="q-tag" style="background:#666">' + t('review-skip') + '</span>';
+
+  var optsHtml = langData.options.map(function(opt, idx) {
+    var isRight = rightAns.indexOf(idx) !== -1;
+    var isUser = userAnsArr.indexOf(idx) !== -1;
+    var cls = '';
+    if (isRight && isUser) cls = 'user-correct';
+    else if (!isRight && isUser) cls = 'user-wrong';
+    else if (isRight && !isUser) cls = 'right-answer';
+    return '<div class="review-opt ' + cls + '">' + formatText(opt) + '</div>';
+  }).join('');
+
+  var qNumLabel = state.lang === 'zh'
+    ? t('review-q-prefix') + ' ' + (i + 1) + ' ' + t('review-q-suffix')
+    : t('review-q-prefix') + (i + 1);
+
+  return '<div class="review-item ' + (result === 'correct' ? 'correct' : '') + '" data-result="' + result + '">' +
+    '<div class="review-item-header">' +
+      '<span class="review-num ' + (result === 'wrong' ? 'wrong' : '') + '">' + qNumLabel + '</span>' +
+      '<span class="q-tag law">' + q.law + '</span>' +
+      '<span class="q-tag ' + (q.type === 'single' ? 'type-single' : 'type-multi') + '">' + (q.type === 'single' ? t('tag-single') : t('tag-multi')) + '</span>' +
+      resultLabel +
+    '</div>' +
+    '<div class="review-q">' + formatText(langData.q) + '</div>' +
+    '<div class="review-opts">' + optsHtml + '</div>' +
+    '<div class="review-explain">' + formatText(langData.explain) + '</div>' +
+    '</div>';
+}
+
+function filterReview(type, el) {
+  document.querySelectorAll('.filter-chip').forEach(function(c) { c.classList.remove('active'); });
+  el.classList.add('active');
+  document.querySelectorAll('.review-item').forEach(function(item) {
+    if (type === 'all') item.style.display = '';
+    else item.style.display = (item.dataset.result === type) ? '' : 'none';
+  });
+}
+
+function restart() {
+  if (!confirm(t('confirm-restart'))) return;
+  state.current = 0;
+  state.answers = new Array(100).fill(null);
+  state.finished = false;
+  $('result').classList.add('hidden');
+  $('quiz').classList.add('hidden');
+  $('cover').classList.remove('hidden');
+  applyI18N();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+applyI18N();
+</script>
+</body>
+</html>
